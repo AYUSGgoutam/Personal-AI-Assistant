@@ -9,7 +9,7 @@ load_dotenv()
 
 def render_chatbot():
 
-    st.title("🤖 Ayush AI Assistant")
+    st.title("🤖 AI Assistance")
     st.caption("Powered by Groq AI")
 
     api_key = os.getenv("GROQ_API_KEY")
@@ -36,7 +36,7 @@ def render_chatbot():
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    user_input = st.chat_input("Ask Ayush AI anything...")
+    user_input = st.chat_input("Ask anything...")
 
     if user_input:
 
@@ -52,9 +52,8 @@ def render_chatbot():
             {
                 "role": "system",
                 "content": (
-                    "You are Ayush AI Assistant. "
-                    "Help with Python, SQL, AI/ML, job search, "
-                    "interview preparation and professional emails. "
+                    "You are AI Assistance. "
+                    "Help with Python, SQL, and AI/ML. "
                     "Use simple Hinglish when appropriate. "
                     "Keep answers clear and concise."
                 )
@@ -70,7 +69,7 @@ def render_chatbot():
         try:
             with st.chat_message("assistant"):
 
-                with st.spinner("Ayush AI is thinking..."):
+                with st.spinner("Thinking..."):
 
                     stream = client.chat.completions.create(
                         model=model,
